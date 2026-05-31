@@ -31,8 +31,13 @@ export default function Navbar() {
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold font-serif tracking-tighter text-white glow-text group flex items-center gap-2">
-          <span className="text-primary group-hover:text-accent transition-colors">WEAI</span>
+        <Link href="/" className="flex items-center">
+          <img
+            src="/logo.png"
+            alt="WeAI"
+            className="logo h-10 md:h-10 w-auto object-contain transition-transform duration-300 hover:scale-105"
+            style={{ height: "40px" }}
+          />
         </Link>
 
         {/* Desktop Nav */}

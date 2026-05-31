@@ -6,8 +6,13 @@ export default function Footer() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div>
-            <Link href="/" className="text-2xl font-bold font-serif tracking-tighter text-primary glow-text mb-4 block">
-              WEAI
+            <Link href="/" className="inline-block mb-4">
+              <img
+                src="/logo.png"
+                alt="WeAI Logo"
+                className="logo w-auto object-contain transition-transform duration-300 hover:scale-105"
+                style={{ height: "48px" }}
+              />
             </Link>
             <p className="text-muted-foreground mb-6 max-w-sm">
               The elite international AI automation agency. We build AI-powered systems that help global businesses scale faster, operate smarter, and grow without limits.
