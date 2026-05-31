@@ -10,6 +10,7 @@ import Refund from "@/pages/Refund";
 import Disclaimer from "@/pages/Disclaimer";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
@@ -43,6 +44,7 @@ function App() {
             </main>
             <Footer />
           </div>
+          <WhatsAppButton />
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

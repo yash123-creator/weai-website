@@ -1,0 +1,68 @@
+Add a floating WhatsApp chat button to the website that opens 
+WhatsApp chat directly when clicked.
+
+WHATSAPP DETAILS:
+- Phone Number: +91 9155788810
+- WhatsApp Link: https://wa.me/919155788810
+- Pre-filled message: "Hi WeAI, I'm interested in your AI services. Can we discuss?"
+- Full link with message: https://wa.me/919155788810?text=Hi%20WeAI%2C%20I'm%20interested%20in%20your%20AI%20services.%20Can%20we%20discuss%3F
+
+BUTTON SPECIFICATIONS:
+
+Position:
+- Fixed position
+- Bottom-right corner
+- Bottom: 30px
+- Right: 30px
+- z-index: 9999 (always on top)
+- Always visible while scrolling
+
+Design:
+- Circular button (60px x 60px)
+- Background: #25D366 (WhatsApp green)
+- WhatsApp white icon (SVG, 32px size)
+- White color icon
+- Border-radius: 50% (perfect circle)
+- Box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4)
+- Cursor: pointer
+
+Animations:
+1. Pulse animation (continuous):
+   - Subtle pulse effect
+   - @keyframes pulse: scale 1 to 1.1 to 1
+   - Duration: 2s ease-in-out infinite
+   - Creates "ripple" green ring effect
+
+2. Hover effect:
+   - Scale: 1.1
+   - Box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6)
+   - Smooth transition: 0.3s ease
+   - Slight rotation: rotate(5deg)
+
+3. Tooltip on hover (Optional):
+   - Show text: "Chat with us!"
+   - Position: left side of button
+   - Background: dark with white text
+   - Fade in animation
+
+Functionality:
+- Click opens: https://wa.me/919155788810?text=Hi%20WeAI%2C%20I'm%20interested%20in%20your%20AI%20services.%20Can%20we%20discuss%3F
+- Target: _blank (new tab)
+- Opens WhatsApp Web on desktop
+- Opens WhatsApp app on mobile
+
+Mobile Responsive:
+- On mobile (<768px): 
+  - Size: 55px x 55px
+  - Bottom: 20px
+  - Right: 20px
+  - Icon: 28px
+
+HTML STRUCTURE:
+<a href="https://wa.me/919155788810?text=Hi%20WeAI%2C%20I'm%20interested%20in%20your%20AI%20services.%20Can%20we%20discuss%3F" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   class="whatsapp-float"
+   aria-label="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="32" height="32">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 
