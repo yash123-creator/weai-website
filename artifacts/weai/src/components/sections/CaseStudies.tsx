@@ -75,7 +75,7 @@ export default function CaseStudies() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.15 }}
-              className={`group glass rounded-2xl p-8 neon-border hover:-translate-y-2 transition-all duration-300 ${c.glow} hover:${c.glow}`}
+              className={`premium-card group glass rounded-2xl p-8 neon-border ${c.glow}`}
               data-testid={`card-case-study-${idx}`}
             >
               <div className="flex items-center gap-3 mb-6">
@@ -93,7 +93,7 @@ export default function CaseStudies() {
               <div className="grid grid-cols-3 gap-3 border-t border-white/10 pt-6">
                 {c.metrics.map((m) => (
                   <div key={m.label} className="text-center">
-                    <div className={`text-xl font-bold font-serif bg-clip-text text-transparent bg-gradient-to-r ${c.color} glow-text`}>
+                    <div className={`pc-stat text-xl font-bold font-serif bg-clip-text text-transparent bg-gradient-to-r ${c.color} glow-text`}>
                       {m.value}
                     </div>
                     <div className="text-xs text-muted-foreground mt-1 leading-tight">{m.label}</div>

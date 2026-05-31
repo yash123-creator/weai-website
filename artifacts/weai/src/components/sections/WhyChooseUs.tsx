@@ -76,19 +76,19 @@ export default function WhyChooseUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group relative glass rounded-2xl p-8 neon-border hover:-translate-y-2 transition-all duration-300 cursor-default"
+              className="premium-card group glass rounded-2xl p-8 neon-border cursor-default"
             >
               <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <div className="w-2 h-2 rounded-full bg-accent animate-ping" />
               </div>
 
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary/20 group-hover:shadow-[0_0_30px_rgba(0,102,255,0.3)] transition-all duration-300">
+              <div className="pc-icon w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6">
                 {feature.icon}
               </div>
 
               <h3 className="text-2xl font-bold font-serif text-white mb-2">{feature.title}</h3>
 
-              <div className="text-3xl font-bold text-primary glow-text mb-4">
+              <div className="pc-stat text-3xl font-bold text-primary glow-text mb-4">
                 {feature.stat === 0 ? (
                   <span>Zero</span>
                 ) : (

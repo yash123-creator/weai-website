@@ -164,3 +164,69 @@
 .neon-border:hover::before {
   @apply opacity-100;
 }
+
+/* ── Premium card hover — add class "premium-card" to any card ── */
+.premium-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.premium-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(168,85,247,0.05));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.premium-card > * { position: relative; z-index: 1; }
+.premium-card:hover {
+  transform: translateY(-8px);
+  border-color: #00F0FF !important;
+  box-shadow: 0 20px 40px rgba(0,240,255,0.2) !important;
+}
+.premium-card:hover::after { opacity: 1; }
+
+/* Headings — orange gradient box on hover */
+.premium-card h3,
+.premium-card h4 {
+  display: inline-block;
+  padding: 4px 0;
+  transition: all 0.3s ease;
+}
+.premium-card:hover h3,
+.premium-card:hover h4 {
+  background: linear-gradient(135deg, #FF6B35, #F7931E);
+  color: white !important;
+  padding: 6px 14px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+  transform: scale(1.02);
+}
+
+/* Stat numbers — turn orange with glow */
+.premium-card .pc-stat {
+  transition: all 0.3s ease;
+}
+.premium-card:hover .pc-stat {
+  color: #FF6B35 !important;
+  text-shadow: 0 0 20px rgba(255,107,53,0.5);
+  transform: scale(1.05);
+}
+
+/* Icons — scale + cyan glow */
+.premium-card .pc-icon {
+  transition: all 0.4s ease;
+}
+.premium-card:hover .pc-icon {
+  transform: scale(1.15) rotate(5deg);
+  filter: drop-shadow(0 0 10px rgba(0,240,255,0.6));
+}
+
+/* Description text */
+.premium-card:hover p {
+  color: rgba(255,255,255,0.9);
+}

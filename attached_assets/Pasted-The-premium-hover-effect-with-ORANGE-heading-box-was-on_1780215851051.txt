@@ -1,0 +1,167 @@
+The premium hover effect with ORANGE heading box was only applied to 
+TOP service cards. Apply the SAME hover effect to ALL cards/sections 
+throughout the website for consistency.
+
+CRITICAL ISSUE:
+- Service cards (top) have new orange heading box ✅
+- But "Why Choose Us", Stats cards, Case Studies, Tech Stack, etc. 
+  still have OLD boring hover
+- Need to apply SAME premium hover to ALL cards
+
+APPLY THIS HOVER STYLE TO ALL CARDS:
+
+1. ALL CARDS ON WEBSITE:
+   - Why Choose Us cards (Global Reach, Cutting-Edge AI, End-to-End)
+   - Stats cards (50+ Countries, 15+ AI Models, 100% Managed)
+   - Case Study cards
+   - Tech Stack cards
+   - Testimonial cards
+   - Any other card sections
+
+2. UNIVERSAL CARD HOVER EFFECT:
+
+   ON HOVER:
+   - Lift card up: translateY(-8px)
+   - Border: 2px solid #00F0FF (cyan glow)
+   - Box-shadow: 0 20px 40px rgba(0, 240, 255, 0.2)
+   - Background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(168,85,247,0.05))
+   - Smooth transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1)
+   
+   HEADING ON HOVER (Orange Box):
+   - Wrap title in ORANGE gradient box
+   - Background: linear-gradient(135deg, #FF6B35, #F7931E)
+   - Color: white
+   - Padding: 8px 16px
+   - Border-radius: 8px
+   - Display: inline-block
+   - Box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4)
+   - Transform: scale(1.05)
+   
+   NUMBERS/STATS ON HOVER (Like "50+ Countries", "15+ AI Models"):
+   - Color: orange (#FF6B35)
+   - Glow effect: text-shadow: 0 0 20px rgba(255, 107, 53, 0.5)
+   - Scale: 1.05
+   - Smooth transition
+   
+   ICONS ON HOVER:
+   - Scale: 1.15
+   - Rotate: 5deg
+   - Color/filter: cyan glow
+
+3. UNIVERSAL CSS TO ADD:
+
+   /* Apply to ALL card types */
+   .card,
+   .service-card,
+   .feature-card,
+   .stat-card,
+   .why-us-card,
+   .case-study-card,
+   .tech-card,
+   .testimonial-card,
+   [class*="-card"] {
+     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+     border: 1px solid rgba(255, 255, 255, 0.08);
+     border-radius: 16px;
+     position: relative;
+     overflow: hidden;
+   }
+
+   .card:hover,
+   .service-card:hover,
+   .feature-card:hover,
+   .stat-card:hover,
+   .why-us-card:hover,
+   .case-study-card:hover,
+   .tech-card:hover,
+   .testimonial-card:hover,
+   [class*="-card"]:hover {
+     transform: translateY(-8px);
+     border-color: #00F0FF;
+     box-shadow: 0 20px 40px rgba(0, 240, 255, 0.2);
+     background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(168,85,247,0.05));
+   }
+
+   /* Headings in all cards on hover */
+   .card:hover h3,
+   .card:hover h4,
+   .service-card:hover h3,
+   .feature-card:hover h3,
+   .why-us-card:hover h3,
+   [class*="-card"]:hover h3,
+   [class*="-card"]:hover h4 {
+     background: linear-gradient(135deg, #FF6B35, #F7931E);
+     color: white;
+     padding: 8px 16px;
+     border-radius: 8px;
+     display: inline-block;
+     box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+     transform: scale(1.05);
+     transition: all 0.3s ease;
+   }
+
+   /* Default heading style (when not hovered) */
+   .card h3,
+   .card h4,
+   .service-card h3,
+   .feature-card h3,
+   .why-us-card h3,
+   [class*="-card"] h3,
+   [class*="-card"] h4 {
+     display: inline-block;
+     padding: 4px 0;
+     transition: all 0.3s ease;
+   }
+
+   /* Big numbers/stats on hover */
+   .card:hover .stat-number,
+   .card:hover .big-number,
+   [class*="-card"]:hover .stat-number,
+   [class*="-card"]:hover [class*="number"] {
+     color: #FF6B35 !important;
+     text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+     transform: scale(1.05);
+     transition: all 0.3s ease;
+   }
+
+   /* Icons on hover */
+   .card:hover svg,
+   .card:hover .icon,
+   .service-card:hover svg,
+   [class*="-card"]:hover svg,
+   [class*="-card"]:hover .icon {
+     transform: scale(1.15) rotate(5deg);
+     filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.6));
+     transition: all 0.3s ease;
+   }
+
+   /* Description text on hover */
+   .card:hover p,
+   [class*="-card"]:hover p {
+     color: rgba(255, 255, 255, 0.95);
+   }
+
+4. SECTIONS TO UPDATE:
+   - Why Choose Us section
+   - Stats section (Global Reach, AI Models, Managed)
+   - Case Studies section
+   - Tech Stack section
+   - Testimonials section
+   - FAQ cards (if any)
+   - Any other card-based sections
+
+5. SPECIAL ATTENTION:
+   - Numbers like "50+ Countries", "15+ AI Models", "100% Managed"
+     should turn ORANGE on hover with glow
+   - Headings should get orange gradient box
+   - Cards should lift up with cyan glow
+
+REQUIREMENTS:
+- Apply to ENTIRE website (not just service cards)
+- Use universal CSS selectors to catch all card types
+- Maintain mobile responsiveness
+- Don't break existing layouts
+- Smooth 0.4s transitions everywhere
+
+Apply this in ONE update. Don't ask for confirmation.
+Make the ENTIRE website have CONSISTENT premium hover effects.

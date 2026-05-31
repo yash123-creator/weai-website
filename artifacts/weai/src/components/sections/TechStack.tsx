@@ -9,7 +9,6 @@ interface Tech {
   icon: React.ReactNode;
   name: string;
   color: string;
-  isText?: boolean;
 }
 
 const techs: Tech[] = [
@@ -57,13 +56,19 @@ export default function TechStack() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              whileHover={{ scale: 1.1, y: -4 }}
-              className="group glass rounded-2xl p-4 flex flex-col items-center gap-3 cursor-default transition-all duration-300 hover:border-white/20"
+              whileHover={{ scale: 1.12, y: -6 }}
+              className="group glass rounded-2xl p-4 flex flex-col items-center gap-3 cursor-default
+                         border border-white/10 transition-all duration-300
+                         hover:border-[#00F0FF] hover:shadow-[0_16px_32px_rgba(0,240,255,0.2)]
+                         hover:bg-gradient-to-br hover:from-[rgba(0,240,255,0.05)] hover:to-[rgba(168,85,247,0.05)]"
               data-testid={`card-tech-${tech.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
             >
               <div
-                className="text-3xl transition-all duration-300"
-                style={{ color: tech.color, filter: `drop-shadow(0 0 8px ${tech.color}40)` }}
+                className="text-3xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-6"
+                style={{
+                  color: tech.color,
+                  filter: `drop-shadow(0 0 8px ${tech.color}40)`,
+                }}
               >
                 {tech.icon}
               </div>
