@@ -1,0 +1,299 @@
+Make TWO important changes to the website:
+
+═══════════════════════════════════════════
+CHANGE 1: SERVICE CARDS - BETTER HOVER EFFECT
+═══════════════════════════════════════════
+
+The current service card hover is boring. Replace with this 
+PREMIUM hover effect:
+
+NEW HOVER STYLE:
+
+1. Card Hover Effect:
+   - Background: subtle gradient with cyan border
+   - Border: 2px solid #00F0FF (cyan)
+   - Transform: translateY(-8px) (lift up more)
+   - Box-shadow: 0 20px 40px rgba(0, 240, 255, 0.2)
+   - Background gradient: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(168,85,247,0.05))
+   - Smooth transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1)
+
+2. Heading on Hover - ORANGE HIGHLIGHT BOX:
+   - Title gets wrapped in orange gradient box
+   - Background: linear-gradient(135deg, #FF6B35, #F7931E)
+   - Color: white
+   - Padding: 8px 16px
+   - Border-radius: 8px
+   - Display: inline-block
+   - Box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4)
+   - Transform: slight scale (1.05)
+   - Smooth transition: 0.3s ease
+
+3. Icon Animation on Hover:
+   - Scale: 1.15
+   - Rotate: 5deg
+   - Color: brighter cyan
+   - Background glow effect
+
+4. Description Text on Hover:
+   - Color: white (more visible)
+   - Slight fade in
+
+5. "Learn More" Button on Hover:
+   - Color: orange (#FF6B35)
+   - Arrow moves right (translateX(8px))
+   - Underline appears
+
+CSS CODE:
+
+.service-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px 24px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(168,85,247,0.05));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.service-card:hover {
+  border-color: #00F0FF;
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 240, 255, 0.2);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Heading with Orange Box on Hover */
+.service-card h3 {
+  display: inline-block;
+  padding: 4px 0;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.service-card:hover h3 {
+  background: linear-gradient(135deg, #FF6B35, #F7931E);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+  transform: scale(1.05);
+}
+
+/* Icon Animation */
+.service-card .icon {
+  transition: all 0.4s ease;
+}
+
+.service-card:hover .icon {
+  transform: scale(1.15) rotate(5deg);
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.6));
+}
+
+/* Description */
+.service-card p {
+  transition: color 0.3s ease;
+}
+
+.service-card:hover p {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Learn More Link */
+.service-card .learn-more {
+  color: #00F0FF;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.service-card:hover .learn-more {
+  color: #FF6B35;
+}
+
+.service-card:hover .learn-more svg {
+  transform: translateX(8px);
+}
+
+.service-card .learn-more svg {
+  transition: transform 0.3s ease;
+}
+
+Apply to ALL 9 service cards.
+
+═══════════════════════════════════════════
+CHANGE 2: LOGO - BIGGER + CIRCLE FRAME
+═══════════════════════════════════════════
+
+Make the logo bigger and put it in a beautiful circle frame:
+
+LOGO SPECIFICATIONS:
+
+1. Logo Size Increase:
+   - Desktop: 50px height (was 40px)
+   - Mobile: 42px height (was 32px)
+   - Width: auto (maintain aspect ratio)
+
+2. Circle Frame Around Logo:
+   - Wrap logo in circular container
+   - Container size: 60px x 60px (desktop), 50px x 50px (mobile)
+   - Background: rgba(255, 255, 255, 0.05)
+   - Border: 2px solid rgba(0, 240, 255, 0.3)
+   - Border-radius: 50% (perfect circle)
+   - Padding: 5px
+   - Position: relative
+   - Display: flex, align-items center, justify-content center
+   - Backdrop-filter: blur(10px)
+   - Box-shadow: 0 4px 20px rgba(0, 240, 255, 0.15)
+
+3. Hover Effect on Logo Frame:
+   - Border becomes brighter cyan (#00F0FF)
+   - Box-shadow stronger glow
+   - Slight scale (1.05)
+   - Rotate animation (subtle 5deg)
+   - Smooth 0.3s transition
+
+4. Continuous Subtle Animation:
+   - Soft pulse on the border (border-color animation)
+   - Very subtle, not distracting
+   - Creates premium feel
+
+HTML STRUCTURE:
+
+<a href="#home" class="logo-link">
+  <div class="logo-frame">
+    <img src="/logo.png" alt="WeAI" class="logo" />
+  </div>
+</a>
+
+CSS CODE:
+
+.logo-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.logo-frame {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(0, 240, 255, 0.3);
+  border-radius: 50%;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.15);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  animation: logoPulse 3s ease-in-out infinite;
+}
+
+.logo-frame:hover {
+  border-color: #00F0FF;
+  box-shadow: 0 8px 30px rgba(0, 240, 255, 0.4);
+  transform: scale(1.05) rotate(5deg);
+  background: rgba(0, 240, 255, 0.1);
+}
+
+.logo-frame::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #00F0FF, #A855F7, #00F0FF);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.logo-frame:hover::before {
+  opacity: 0.6;
+  filter: blur(8px);
+}
+
+.logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+.logo-frame:hover .logo {
+  transform: scale(1.1);
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(0, 240, 255, 0.15);
+    border-color: rgba(0, 240, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 25px rgba(0, 240, 255, 0.3);
+    border-color: rgba(0, 240, 255, 0.5);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .logo-frame {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .logo {
+    height: 42px;
+  }
+}
+
+═══════════════════════════════════════════
+APPLY ALSO TO FOOTER LOGO:
+═══════════════════════════════════════════
+
+Footer logo should also have circle frame but larger:
+- Container: 70px x 70px (slightly larger)
+- Logo: 55px height
+- Same hover effects
+- Add to footer column 1
+
+═══════════════════════════════════════════
+RULES:
+═══════════════════════════════════════════
+
+1. Don't change navbar layout
+2. Don't change service card content
+3. Just update HOVER effects on service cards
+4. Just resize and frame the logo
+5. Maintain mobile responsiveness
+6. All animations smooth (0.3-0.4s)
+7. No breaking existing functionality
+
+Apply both changes in ONE update. Don't ask for confirmation.
