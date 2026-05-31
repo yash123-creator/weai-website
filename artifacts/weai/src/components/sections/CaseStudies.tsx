@@ -14,7 +14,6 @@ const cases = [
       { label: "Cost Reduction", value: "60%" },
       { label: "Support Tickets Resolved by AI", value: "92%" },
     ],
-    color: "from-primary to-blue-400",
     glow: "shadow-[0_0_40px_rgba(0,102,255,0.2)]",
   },
   {
@@ -29,7 +28,6 @@ const cases = [
       { label: "Patient Satisfaction Score", value: "4.8/5" },
       { label: "Appointment No-Shows Reduced", value: "72%" },
     ],
-    color: "from-accent to-cyan-400",
     glow: "shadow-[0_0_40px_rgba(0,245,255,0.2)]",
   },
   {
@@ -44,7 +42,6 @@ const cases = [
       { label: "Sales Cycle Reduction", value: "45%" },
       { label: "Pipeline Visibility", value: "100%" },
     ],
-    color: "from-violet-500 to-purple-400",
     glow: "shadow-[0_0_40px_rgba(139,92,246,0.2)]",
   },
 ];
@@ -79,10 +76,10 @@ export default function CaseStudies() {
               data-testid={`card-case-study-${idx}`}
             >
               <div className="flex items-center gap-3 mb-6">
-                <span className={`text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-gradient-to-r ${c.color} text-black`}>
+                <span className="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/30">
                   {c.industry}
                 </span>
-                <span className="text-xs text-muted-foreground">{c.region}</span>
+                <span className="text-sm text-white/70">{c.region}</span>
               </div>
 
               <h3 className="text-xl font-bold font-serif text-white mb-4 leading-snug">{c.headline}</h3>
@@ -93,10 +90,18 @@ export default function CaseStudies() {
               <div className="grid grid-cols-3 gap-3 border-t border-white/10 pt-6">
                 {c.metrics.map((m) => (
                   <div key={m.label} className="text-center">
-                    <div className={`pc-stat text-xl font-bold font-serif bg-clip-text text-transparent bg-gradient-to-r ${c.color} glow-text`}>
+                    <div
+                      className="text-2xl font-bold font-serif mb-1"
+                      style={{
+                        color: "#00F0FF",
+                        textShadow: "0 2px 15px rgba(0,240,255,0.4)",
+                      }}
+                    >
                       {m.value}
                     </div>
-                    <div className="text-xs text-muted-foreground mt-1 leading-tight">{m.label}</div>
+                    <div className="text-xs font-medium leading-tight" style={{ color: "rgba(255,255,255,0.9)" }}>
+                      {m.label}
+                    </div>
                   </div>
                 ))}
               </div>
